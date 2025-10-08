@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" modified="2025-01-08T01:50:00.000Z" agent="5.0" version="22.1.16" etag="drawio-diagram" type="device">
+  <diagram name="システム全体フロー" id="system-overview">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user-1" value="ユーザー" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="keyboard-1" value="物理キーボード" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-container" value="ブラウザ (Vercelでホスティング)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="880" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="switch-viewer" value="SwitchViewer Component" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="browser-container">
+          <mxGeometry x="40" y="40" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="event-listener" value="keydownイベント&#xa;リスナー登録" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="browser-container">
+          <mxGeometry x="40" y="120" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="handle-keydown" value="handleKeyDown()&#xa;- キー名取得&#xa;- Ctrl状態取得&#xa;- currentKey更新" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="browser-container">
+          <mxGeometry x="40" y="200" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="key-matcher" value="KeyMapping.useKeyMatcher()&#xa;&#xa;キーとスイッチを&#xa;マッピング" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="browser-container">
+          <mxGeometry x="320" y="200" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="stock-matcher" value="StockDescription.useMatcher()&#xa;&#xa;スイッチ名と在庫情報を&#xa;照合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="browser-container">
+          <mxGeometry x="600" y="200" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="switch-view" value="SwitchView Component&#xa;&#xa;スイッチ情報を&#xa;画面に表示" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="browser-container">
+          <mxGeometry x="320" y="320" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="timer" value="タイマー&#xa;(20秒後に自動クリア)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="browser-container">
+          <mxGeometry x="320" y="420" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="data-init" value="初期化処理" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="browser-container">
+          <mxGeometry x="40" y="520" width="760" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="fetch-switches" value="スイッチ情報TSV取得" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="data-init">
+          <mxGeometry x="20" y="40" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fetch-stocks" value="在庫情報TSV取得" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="data-init">
+          <mxGeometry x="20" y="90" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="parse-tsv" value="SheetDecoder&#xa;TSVパース" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="data-init">
+          <mxGeometry x="220" y="40" width="140" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="build-mapping" value="キーマッピング&#xa;データ構築" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="data-init">
+          <mxGeometry x="400" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="build-stock" value="在庫情報&#xa;データ構築" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="data-init">
+          <mxGeometry x="400" y="90" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ready" value="準備完了&#xa;(メモリに保持)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="data-init">
+          <mxGeometry x="580" y="40" width="160" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="spreadsheet" value="Google Spreadsheet&#xa;(公開TSV)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="360" width="120" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="データ取得・パースフロー" id="data-parse-flow">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="app-start" value="アプリ起動" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="use-effect" value="useEffect0()&#xa;初期化処理実行" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="140" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fetch-tsv" value="fetch(tsvUrl)&#xa;&#xa;Googleスプレッドシートから&#xa;TSVデータを取得" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="440" y="240" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="response-text" value="response.text()&#xa;&#xa;レスポンスを&#xa;テキストとして取得" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="440" y="360" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tsv-to-rows" value="tsvToRows()&#xa;&#xa;TSVテキストを行と列に&#xa;パース" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="440" y="480" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="parse-detail" value="パース処理詳細" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="200" y="600" width="720" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="split-lines" value="改行で分割&#xa;String.split_on_char('\\n')" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="parse-detail">
+          <mxGeometry x="20" y="40" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="split-tabs" value="タブで分割&#xa;String.split_on_char('\\t')" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="parse-detail">
+          <mxGeometry x="260" y="40" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="create-structure" value="データ構造作成&#xa;{index, cols: [{index, value}]}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="parse-detail">
+          <mxGeometry x="500" y="40" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="example-data" value="例:&#xa;行0: [&quot;ID&quot;, &quot;&quot;, &quot;key&quot;, &quot;isCtrl&quot;, &quot;name&quot;, ...]&#xa;行1: [&quot;1&quot;, &quot;&quot;, &quot;a&quot;, &quot;FALSE&quot;, &quot;Cherry MX Red&quot;, ...]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;align=left;" vertex="1" parent="parse-detail">
+          <mxGeometry x="20" y="120" width="680" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="parse-rows" value="parseRows()&#xa;&#xa;ヘッダー行と&#xa;データ行を分離" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="820" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="row-to-mapping" value="rowToKeyMapping()&#xa;&#xa;各行をキーマッピング&#xa;オブジェクトに変換" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="360" y="820" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="make-attributes" value="makeAttributes()&#xa;&#xa;12列目以降を&#xa;動的属性として処理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="640" y="820" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="set-state" value="setKeyMappings()&#xa;&#xa;状態を更新&#xa;(メモリに保持)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="920" y="820" width="200" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="キーマッチングフロー" id="key-matching-flow">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="キー入力&#xa;(例: &quot;a&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="get-key-info" value="キー情報取得&#xa;key = &quot;a&quot;&#xa;isCtrl = false" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="140" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="search-mapping" value="マッピングデータ検索&#xa;&#xa;keyMappings.find(&#xa;  m =&gt; m.keyInfo.key == &quot;a&quot;&#xa;  &amp;&amp; m.keyInfo.isCtrl == false&#xa;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" vertex="1" parent="1">
+          <mxGeometry x="440" y="260" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="found-check" value="マッチした?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="400" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="return-switch" value="スイッチ情報を返す&#xa;{&#xa;  name: &quot;Cherry MX Red&quot;,&#xa;  imageUrl: &quot;...&quot;,&#xa;  type_: &quot;リニア&quot;,&#xa;  price: &quot;100&quot;,&#xa;  weight: &quot;45&quot;,&#xa;  ...&#xa;}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;" vertex="1" parent="1">
+          <mxGeometry x="440" y="520" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="return-none" value="None を返す&#xa;(表示なし)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="760" y="410" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="get-stock" value="在庫情報取得&#xa;&#xa;stockMatcher(&#xa;  keySwitch&#xa;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" vertex="1" parent="1">
+          <mxGeometry x="480" y="680" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="display" value="画面に表示" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="800" width="160" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
